@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Корзина — TechMarket</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .cart-link {
+            position: relative;
+            text-decoration: none;
+            color: inherit;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -6px;
+            right: -7px;
+
+            min-width: 18px;
+            height: 18px;
+
+            padding: 0 4px;
+
+            background: #e53935;
+            color: white;
+
+            border-radius: 50%;
+
+            font-size: 11px;
+            font-weight: 700;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            line-height: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Шапка -->
+    <header class="header">
+
+        <div class="container header-inner">
+
+            <a href="index.html" class="logo">
+                Tech<span>Market</span>
+            </a>
+
+            <nav class="navigation">
+                <a href="catalog.html">Каталог</a>
+                <a href="promotions.html">Акции</a>
+                <a href="about.html">О нас</a>
+                <a href="contacts.html">Контакты</a>
+            </nav>
+
+            <div class="header-actions">
+
+                <a href="cart.html" class="icon-button cart-link">
+                    🛒
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+
+                <a href="index.html" class="login-button">
+                    Вернуться в магазин
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- Корзина -->
+    <main>
+
+        <section class="cart-page">
+
+            <div class="container">
+
+                <div class="breadcrumbs">
+                    <a href="index.html">Главная</a>
+                    <span>→</span>
+                    <span>Корзина</span>
+                </div>
+
+                <h1>Корзина</h1>
+
+                <div class="cart-wrapper">
+
+                    <!-- Товары -->
+                    <div class="cart-products" id="cartProducts">
+                    </div>
+
+
+                    <!-- Итог -->
+                    <div class="cart-summary">
+
+    <h2>Ваш заказ</h2>
+
+    <div class="cart-summary-row">
+        <span>Товары</span>
+        <strong id="cartTotal">0 ₽</strong>
+    </div>
+
+    <div class="cart-summary-row">
+        <span>Доставка</span>
+        <strong>Бесплатно</strong>
+    </div>
+
+    <hr>
+
+    <div class="cart-summary-total">
+        <span>Итого</span>
+        <strong id="cartFinalTotal">0 ₽</strong>
+    </div>
+
+    <a href="checkout.html" class="checkout-button">
+        Оформить заказ
+    </a>
+
+</div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Подвал -->
+    <footer class="footer">
+
+        <div class="container footer-inner">
+
+            <div>
+
+                <a href="index.html" class="logo footer-logo">
+                    Tech<span>Market</span>
+                </a>
+
+                <p>
+                    Современная электроника<br>
+                    для современной жизни.
+                </p>
+
+            </div>
+
+            <div class="copyright">
+                © 2026 TechMarket
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JavaScript корзины -->
+    <script>
+
+        const cartProducts =
+            document.getElementById('cartProducts');
+
+        const cartTotal =
+            document.getElementById('cartTotal');
+
+        const cartFinalTotal =
+            document.getElementById('cartFinalTotal');
+
+        const cartCount =
+            document.getElementById('cartCount');
+
+
+        // Обновляем количество товаров в шапке
+        function updateCartCount() {
+
+            const savedProduct =
+                localStorage.getItem('cartProduct');
+
+            if (savedProduct) {
+
+                const product =
+                    JSON.parse(savedProduct);
+
+                cartCount.textContent =
+                    product.quantity;
+
+            } else {
+
+                cartCount.textContent = '0';
+
+            }
+
+        }
+
+
+        // Обновляем сумму
+        function updateTotal(product) {
+
+            const total =
+                product.price * product.quantity;
+
+            cartTotal.textContent =
+                total.toLocaleString('ru-RU') + ' ₽';
+
+            cartFinalTotal.textContent =
+                total.toLocaleString('ru-RU') + ' ₽';
+
+            const quantity =
+                document.getElementById('quantity');
+
+            if (quantity) {
+                quantity.textContent =
+                    product.quantity;
+            }
+
+        }
+
+
+        // Сохраняем товар
+        function saveProduct(product) {
+
+            localStorage.setItem(
+                'cartProduct',
+                JSON.stringify(product)
+            );
+
+            updateTotal(product);
+            updateCartCount();
+
+        }
+
+
+        // Получаем товар
+        const savedProduct =
+            localStorage.getItem('cartProduct');
+
+
+        if (savedProduct) {
+
+            const product =
+                JSON.parse(savedProduct);
+
+
+            // Показываем товар
+            cartProducts.innerHTML = `
+
+                <div class="cart-item">
+
+                    <div class="cart-item-image">
+                        📱
+                    </div>
+
+                    <div class="cart-item-info">
+
+                        <h2>
+                            ${product.name}
+                        </h2>
+
+                        <p>
+                            AMOLED, 5G, 12 ГБ RAM
+                        </p>
+
+                        <strong>
+                            ${product.price.toLocaleString('ru-RU')} ₽
+                        </strong>
+
+                    </div>
+
+
+                    <div class="cart-item-quantity">
+
+                        <button id="minusButton">
+                            −
+                        </button>
+
+                        <span id="quantity">
+                            ${product.quantity}
+                        </span>
+
+                        <button id="plusButton">
+                            +
+                        </button>
+
+                    </div>
+
+
+                    <button
+                        class="remove-cart"
+                        id="removeButton">
+                        Удалить
+                    </button>
+
+                </div>
+
+            `;
+
+
+            // Первоначальная сумма
+            updateTotal(product);
+
+
+            // Первоначальный счётчик
+            updateCartCount();
+
+
+            // Кнопка +
+            document
+                .getElementById('plusButton')
+                .addEventListener('click', function () {
+
+                    product.quantity++;
+
+                    saveProduct(product);
+
+                });
+
+
+            // Кнопка −
+            document
+                .getElementById('minusButton')
+                .addEventListener('click', function () {
+
+                    if (product.quantity > 1) {
+
+                        product.quantity--;
+
+                        saveProduct(product);
+
+                    }
+
+                });
+
+
+            // Кнопка удаления
+            document
+                .getElementById('removeButton')
+                .addEventListener('click', function () {
+
+                    localStorage.removeItem(
+                        'cartProduct'
+                    );
+
+                    updateCartCount();
+
+                    location.reload();
+
+                });
+
+
+        } else {
+
+
+            // Пустая корзина
+            cartProducts.innerHTML = `
+
+                <div class="empty-cart">
+
+                    <div>🛒</div>
+
+                    <h2>
+                        Корзина пуста
+                    </h2>
+
+                    <p>
+                        Добавьте товары из каталога,
+                        чтобы оформить заказ.
+                    </p>
+
+                    <a href="index.html">
+                        Перейти к покупкам
+                    </a>
+
+                </div>
+
+            `;
+
+            cartTotal.textContent = '0 ₽';
+            cartFinalTotal.textContent = '0 ₽';
+
+            updateCartCount();
+
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Акции — TechMarket</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         ШАПКА
+    ========================== -->
+
+    <header class="header">
+
+        <div class="container header-inner">
+
+            <a href="index.html" class="logo">
+                Tech<span>Market</span>
+            </a>
+
+            <nav class="navigation">
+                <a href="index.html">Каталог</a>
+                <a href="promotions.html">Акции</a>
+                <a href="about.html">О нас</a>
+                <a href="contacts.html">Контакты</a>
+            </nav>
+
+            <div class="search">
+
+                <input
+                    type="text"
+                    placeholder="Поиск товаров..."
+                >
+
+                <button>🔍</button>
+
+            </div>
+
+            <div class="header-actions">
+
+                <a
+                    href="favorites.html"
+                    class="icon-button favorite-link"
+                >
+                    ♡
+                    <span
+                        class="favorite-count"
+                        id="favoriteCount"
+                    >
+                        0
+                    </span>
+                </a>
+
+                <a
+                    href="cart.html"
+                    class="icon-button cart-link"
+                >
+                    🛒
+
+                    <span
+                        class="cart-count"
+                        id="cartCount"
+                    >
+                        0
+                    </span>
+
+                </a>
+
+                <button class="login-button">
+                    Войти
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         АКЦИИ
+    ========================== -->
+
+    <main>
+
+        <section class="promotions-page">
+
+            <div class="container">
+
+                <div class="promotions-heading">
+
+                    <div>
+                        <span class="section-label">
+                            СПЕЦИАЛЬНЫЕ ПРЕДЛОЖЕНИЯ
+                        </span>
+
+                        <h1>
+                            Акции 🔥
+                        </h1>
+
+                        <p>
+                            Выгодные цены на популярную технику
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- Карточки товаров -->
+
+                <div class="promotions-grid">
+
+
+                    <!-- Товар 1 -->
+
+                    <article class="promotion-card">
+
+                        <div class="promotion-image">
+
+                            <span class="promotion-sale">
+                                −15%
+                            </span>
+
+                            <button
+                                class="promotion-favorite"
+                                data-product="phone"
+                            >
+                                ♡
+                            </button>
+
+                            <span class="promotion-emoji">
+                                📱
+                            </span>
+
+                        </div>
+
+
+                        <div class="promotion-info">
+
+                            <span class="promotion-category">
+                                Смартфоны
+                            </span>
+
+                            <h2>
+                                Смартфон TechPhone Pro 256 ГБ
+                            </h2>
+
+                            <div class="promotion-rating">
+                                ⭐ 4.9
+                                <span>
+                                    128 отзывов
+                                </span>
+                            </div>
+
+
+                            <div class="promotion-prices">
+
+                                <span class="promotion-old-price">
+                                    89 990 ₽
+                                </span>
+
+                                <strong>
+                                    76 490 ₽
+                                </strong>
+
+                            </div>
+
+
+                            <button
+                                class="promotion-cart"
+                                data-product="phone"
+                            >
+                                🛒 В корзину
+                            </button>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Товар 2 -->
+
+                    <article class="promotion-card">
+
+                        <div class="promotion-image">
+
+                            <span class="promotion-sale">
+                                −20%
+                            </span>
+
+                            <button
+                                class="promotion-favorite"
+                                data-product="laptop"
+                            >
+                                ♡
+                            </button>
+
+                            <span class="promotion-emoji">
+                                💻
+                            </span>
+
+                        </div>
+
+
+                        <div class="promotion-info">
+
+                            <span class="promotion-category">
+                                Ноутбуки
+                            </span>
+
+                            <h2>
+                                TechBook Air 15
+                            </h2>
+
+                            <div class="promotion-rating">
+                                ⭐ 4.8
+                                <span>
+                                    86 отзывов
+                                </span>
+                            </div>
+
+
+                            <div class="promotion-prices">
+
+                                <span class="promotion-old-price">
+                                    119 990 ₽
+                                </span>
+
+                                <strong>
+                                    95 990 ₽
+                                </strong>
+
+                            </div>
+
+
+                            <button
+                                class="promotion-cart"
+                                data-product="laptop"
+                            >
+                                🛒 В корзину
+                            </button>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Товар 3 -->
+
+                    <article class="promotion-card">
+
+                        <div class="promotion-image">
+
+                            <span class="promotion-sale">
+                                −30%
+                            </span>
+
+                            <button
+                                class="promotion-favorite"
+                                data-product="headphones"
+                            >
+                                ♡
+                            </button>
+
+                            <span class="promotion-emoji">
+                                🎧
+                            </span>
+
+                        </div>
+
+
+                        <div class="promotion-info">
+
+                            <span class="promotion-category">
+                                Наушники
+                            </span>
+
+                            <h2>
+                                TechSound Pro
+                            </h2>
+
+                            <div class="promotion-rating">
+                                ⭐ 4.7
+                                <span>
+                                    64 отзыва
+                                </span>
+                            </div>
+
+
+                            <div class="promotion-prices">
+
+                                <span class="promotion-old-price">
+                                    19 990 ₽
+                                </span>
+
+                                <strong>
+                                    13 990 ₽
+                                </strong>
+
+                            </div>
+
+
+                            <button
+                                class="promotion-cart"
+                                data-product="headphones"
+                            >
+                                🛒 В корзину
+                            </button>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Товар 4 -->
+
+                    <article class="promotion-card">
+
+                        <div class="promotion-image">
+
+                            <span class="promotion-sale">
+                                −25%
+                            </span>
+
+                            <button
+                                class="promotion-favorite"
+                                data-product="watch"
+                            >
+                                ♡
+                            </button>
+
+                            <span class="promotion-emoji">
+                                ⌚
+                            </span>
+
+                        </div>
+
+
+                        <div class="promotion-info">
+
+                            <span class="promotion-category">
+                                Смарт-часы
+                            </span>
+
+                            <h2>
+                                TechWatch Series 5
+                            </h2>
+
+                            <div class="promotion-rating">
+                                ⭐ 4.8
+                                <span>
+                                    52 отзыва
+                                </span>
+                            </div>
+
+
+                            <div class="promotion-prices">
+
+                                <span class="promotion-old-price">
+                                    24 990 ₽
+                                </span>
+
+                                <strong>
+                                    18 740 ₽
+                                </strong>
+
+                            </div>
+
+
+                            <button
+                                class="promotion-cart"
+                                data-product="watch"
+                            >
+                                🛒 В корзину
+                            </button>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer class="footer">
+
+        <div class="container footer-inner">
+
+            <div>
+
+                <a
+                    href="index.html"
+                    class="logo footer-logo"
+                >
+                    Tech<span>Market</span>
+                </a>
+
+                <p>
+                    Современная электроника<br>
+                    для современной жизни.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <a href="index.html">
+                    Каталог
+                </a>
+
+                <a href="promotions.html">
+                    Акции
+                </a>
+
+                <a href="#">
+                    Доставка
+                </a>
+
+                <a href="contacts.html">
+                    Контакты
+                </a>
+
+            </div>
+
+
+            <div class="copyright">
+                © 2026 TechMarket
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script>
+
+        /* =====================
+           ТОВАРЫ
+        ===================== */
+
+        const products = {
+
+            phone: {
+                name: 'Смартфон TechPhone Pro 256 ГБ',
+                price: 76490,
+                image: '📱'
+            },
+
+            laptop: {
+                name: 'TechBook Air 15',
+                price: 95990,
+                image: '💻'
+            },
+
+            headphones: {
+                name: 'TechSound Pro',
+                price: 13990,
+                image: '🎧'
+            },
+
+            watch: {
+                name: 'TechWatch Series 5',
+                price: 18740,
+                image: '⌚'
+            }
+
+        };
+
+
+        /* =====================
+           КОРЗИНА
+        ===================== */
+
+        function updateCartCount() {
+
+            const savedProduct =
+                localStorage.getItem('cartProduct');
+
+            const cartCount =
+                document.getElementById('cartCount');
+
+            if (savedProduct) {
+
+                const product =
+                    JSON.parse(savedProduct);
+
+                cartCount.textContent =
+                    product.quantity;
+
+            } else {
+
+                cartCount.textContent = '0';
+
+            }
+
+        }
+
+
+        document
+            .querySelectorAll('.promotion-cart')
+            .forEach(function(button) {
+
+                button.addEventListener(
+                    'click',
+                    function() {
+
+                        const product =
+                            products[this.dataset.product];
+
+                        let savedProduct =
+                            localStorage.getItem(
+                                'cartProduct'
+                            );
+
+
+                        if (savedProduct) {
+
+                            const cartProduct =
+                                JSON.parse(savedProduct);
+
+                            cartProduct.quantity++;
+
+                            localStorage.setItem(
+                                'cartProduct',
+                                JSON.stringify(
+                                    cartProduct
+                                )
+                            );
+
+                        } else {
+
+                            localStorage.setItem(
+                                'cartProduct',
+                                JSON.stringify({
+                                    name: product.name,
+                                    price: product.price,
+                                    quantity: 1
+                                })
+                            );
+
+                        }
+
+
+                        updateCartCount();
+
+
+                        this.textContent =
+                            '✓ Добавлено';
+
+                        this.style.background =
+                            '#16A34A';
+
+
+                        setTimeout(() => {
+
+                            this.textContent =
+                                '🛒 В корзину';
+
+                            this.style.background =
+                                '';
+
+                        }, 1500);
+
+                    }
+                );
+
+            });
+
+
+        /* =====================
+           ИЗБРАННОЕ
+        ===================== */
+
+        function getFavorites() {
+
+            return JSON.parse(
+                localStorage.getItem(
+                    'favorites'
+                )
+            ) || [];
+
+        }
+
+
+        function updateFavoriteCount() {
+
+            const count =
+                document.getElementById(
+                    'favoriteCount'
+                );
+
+            count.textContent =
+                getFavorites().length;
+
+        }
+
+
+        function updateFavoriteButtons() {
+
+            const favorites =
+                getFavorites();
+
+
+            document
+                .querySelectorAll(
+                    '.promotion-favorite'
+                )
+                .forEach(function(button) {
+
+                    const product =
+                        products[
+                            button.dataset.product
+                        ];
+
+
+                    const exists =
+                        favorites.some(
+                            function(item) {
+
+                                return item.name ===
+                                    product.name;
+
+                            }
+                        );
+
+
+                    if (exists) {
+
+                        button.textContent = '♥';
+
+                        button.classList.add(
+                            'active'
+                        );
+
+                    } else {
+
+                        button.textContent = '♡';
+
+                        button.classList.remove(
+                            'active'
+                        );
+
+                    }
+
+                });
+
+        }
+
+
+        document
+            .querySelectorAll(
+                '.promotion-favorite'
+            )
+            .forEach(function(button) {
+
+                button.addEventListener(
+                    'click',
+                    function() {
+
+                        const product =
+                            products[
+                                this.dataset.product
+                            ];
+
+                        let favorites =
+                            getFavorites();
+
+
+                        const index =
+                            favorites.findIndex(
+                                function(item) {
+
+                                    return item.name ===
+                                        product.name;
+
+                                }
+                            );
+
+
+                        if (index === -1) {
+
+                            favorites.push(product);
+
+                        } else {
+
+                            favorites.splice(
+                                index,
+                                1
+                            );
+
+                        }
+
+
+                        localStorage.setItem(
+                            'favorites',
+                            JSON.stringify(
+                                favorites
+                            )
+                        );
+
+
+                        updateFavoriteButtons();
+                        updateFavoriteCount();
+
+                    }
+                );
+
+            });
+
+
+        /* =====================
+           ЗАПУСК
+        ===================== */
+
+        updateCartCount();
+        updateFavoriteCount();
+        updateFavoriteButtons();
+
+    </script>
+
+</body>
+
+</html>

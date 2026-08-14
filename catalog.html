@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Каталог — TechMarket</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     ШАПКА
+========================= -->
+
+<header class="header">
+
+    <div class="container header-inner">
+
+        <a href="index.html" class="logo">
+            Tech<span>Market</span>
+        </a>
+
+
+        <nav class="navigation">
+
+            <a href="index.html">
+                Главная
+            </a>
+
+            <a href="catalog.html">
+                Каталог
+            </a>
+
+            <a href="promotions.html">
+                Акции
+            </a>
+
+            <a href="about.html">О нас</a>
+
+            <a href="contacts.html">
+                Контакты
+            </a>
+
+        </nav>
+
+
+        <div class="search">
+
+            <input
+                type="text"
+                id="catalogSearch"
+                placeholder="Поиск товаров..."
+            >
+
+            <button id="searchButton">
+                🔍
+            </button>
+
+        </div>
+
+
+        <div class="header-actions">
+
+            <a
+                href="favorites.html"
+                class="icon-button favorite-link"
+            >
+                ♡
+
+                <span
+                    class="favorite-count"
+                    id="favoriteCount"
+                >
+                    0
+                </span>
+
+            </a>
+
+
+            <a
+                href="cart.html"
+                class="icon-button cart-link"
+            >
+                🛒
+
+                <span
+                    class="cart-count"
+                    id="cartCount"
+                >
+                    0
+                </span>
+
+            </a>
+
+
+            <button class="login-button">
+                Войти
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================
+     КАТАЛОГ
+========================= -->
+
+<main>
+
+<section class="catalog-page">
+
+    <div class="container">
+
+
+        <!-- Хлебные крошки -->
+
+        <div class="breadcrumbs">
+
+            <a href="index.html">
+                Главная
+            </a>
+
+            <span>
+                →
+            </span>
+
+            <span>
+                Каталог
+            </span>
+
+        </div>
+
+
+
+        <!-- Заголовок -->
+
+        <div class="catalog-heading">
+
+            <div>
+
+                <span class="section-label">
+                    TECHMARKET
+                </span>
+
+                <h1>
+                    Каталог товаров
+                </h1>
+
+                <p>
+                    Выберите подходящую электронику
+                    для себя
+                </p>
+
+            </div>
+
+
+            <div class="catalog-sort">
+
+                <label for="sortSelect">
+                    Сортировка:
+                </label>
+
+                <select id="sortSelect">
+
+                    <option value="popular">
+                        По популярности
+                    </option>
+
+                    <option value="price-low">
+                        Сначала дешевле
+                    </option>
+
+                    <option value="price-high">
+                        Сначала дороже
+                    </option>
+
+                    <option value="name">
+                        По названию
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================
+             КАТЕГОРИИ
+        ========================= -->
+
+        <div class="catalog-categories">
+
+            <button
+                class="catalog-category active"
+                data-category="all"
+            >
+                Все товары
+            </button>
+
+
+            <button
+                class="catalog-category"
+                data-category="smartphones"
+            >
+                📱 Смартфоны
+            </button>
+
+
+            <button
+                class="catalog-category"
+                data-category="laptops"
+            >
+                💻 Ноутбуки
+            </button>
+
+
+            <button
+                class="catalog-category"
+                data-category="headphones"
+            >
+                🎧 Наушники
+            </button>
+
+
+            <button
+                class="catalog-category"
+                data-category="watches"
+            >
+                ⌚ Умные часы
+            </button>
+
+        </div>
+
+
+
+        <!-- =========================
+             ТОВАРЫ
+        ========================= -->
+
+        <div
+            class="catalog-grid"
+            id="catalogProducts"
+        >
+        </div>
+
+
+        <!-- =========================
+             НИЧЕГО НЕ НАЙДЕНО
+        ========================= -->
+
+        <div
+            class="catalog-empty"
+            id="catalogEmpty"
+        >
+
+            <div class="catalog-empty-icon">
+                🔍
+            </div>
+
+            <h2>
+                Товары не найдены
+            </h2>
+
+            <p>
+                Попробуйте изменить поисковый запрос
+                или выбрать другую категорию.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+</main>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer class="footer">
+
+    <div class="container footer-inner">
+
+        <div>
+
+            <a
+                href="index.html"
+                class="logo footer-logo"
+            >
+                Tech<span>Market</span>
+            </a>
+
+            <p>
+                Современная электроника<br>
+                для современной жизни.
+            </p>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <a href="catalog.html">
+                Каталог
+            </a>
+
+            <a href="#">
+                Доставка
+            </a>
+
+            <a href="#">
+                Оплата
+            </a>
+
+            <a href="#">
+                Контакты
+            </a>
+
+        </div>
+
+
+        <div class="copyright">
+
+            © 2026 TechMarket
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+<script>
+
+
+/* =========================
+   ТОВАРЫ
+========================= */
+
+const products = [
+
+    {
+        id: 1,
+        name: 'Смартфон TechPhone Pro 256 ГБ',
+        price: 76490,
+        oldPrice: 89990,
+        category: 'smartphones',
+        icon: '📱',
+        rating: 4.9,
+        reviews: 128
+    },
+
+
+    {
+        id: 2,
+        name: 'Смартфон TechPhone Lite 128 ГБ',
+        price: 45990,
+        oldPrice: 52990,
+        category: 'smartphones',
+        icon: '📱',
+        rating: 4.7,
+        reviews: 86
+    },
+
+
+    {
+        id: 3,
+        name: 'Ноутбук TechBook Pro 15',
+        price: 89990,
+        oldPrice: 99990,
+        category: 'laptops',
+        icon: '💻',
+        rating: 4.8,
+        reviews: 74
+    },
+
+
+    {
+        id: 4,
+        name: 'Ноутбук TechBook Air 14',
+        price: 69990,
+        oldPrice: 75990,
+        category: 'laptops',
+        icon: '💻',
+        rating: 4.6,
+        reviews: 52
+    },
+
+
+    {
+        id: 5,
+        name: 'Наушники TechBuds Pro',
+        price: 12990,
+        oldPrice: 15990,
+        category: 'headphones',
+        icon: '🎧',
+        rating: 4.8,
+        reviews: 103
+    },
+
+
+    {
+        id: 6,
+        name: 'Наушники TechBuds Lite',
+        price: 7990,
+        oldPrice: 9990,
+        category: 'headphones',
+        icon: '🎧',
+        rating: 4.5,
+        reviews: 61
+    },
+
+
+    {
+        id: 7,
+        name: 'Умные часы TechWatch Pro',
+        price: 19990,
+        oldPrice: 24990,
+        category: 'watches',
+        icon: '⌚',
+        rating: 4.7,
+        reviews: 47
+    },
+
+
+    {
+        id: 8,
+        name: 'Умные часы TechWatch Lite',
+        price: 11990,
+        oldPrice: 14990,
+        category: 'watches',
+        icon: '⌚',
+        rating: 4.6,
+        reviews: 39
+    }
+
+];
+
+
+
+/* =========================
+   ЭЛЕМЕНТЫ
+========================= */
+
+const catalogProducts =
+    document.getElementById('catalogProducts');
+
+const catalogEmpty =
+    document.getElementById('catalogEmpty');
+
+const catalogSearch =
+    document.getElementById('catalogSearch');
+
+const searchButton =
+    document.getElementById('searchButton');
+
+const sortSelect =
+    document.getElementById('sortSelect');
+
+const categoryButtons =
+    document.querySelectorAll('.catalog-category');
+
+
+
+let currentCategory = 'all';
+
+let currentSearch = '';
+
+
+
+/* =========================
+   ИЗБРАННОЕ
+========================= */
+
+function getFavorites() {
+
+    return JSON.parse(
+        localStorage.getItem('favorites')
+    ) || [];
+
+}
+
+
+
+function isFavorite(product) {
+
+    const favorites = getFavorites();
+
+    return favorites.some(function(item) {
+
+        return item.name === product.name;
+
+    });
+
+}
+
+
+
+function toggleFavorite(productId) {
+
+    const product =
+        products.find(
+            item => item.id === productId
+        );
+
+    let favorites = getFavorites();
+
+
+    const index =
+        favorites.findIndex(function(item) {
+
+            return item.name === product.name;
+
+        });
+
+
+    if (index === -1) {
+
+        favorites.push({
+            name: product.name,
+            price: product.price,
+            image: product.icon
+        });
+
+    } else {
+
+        favorites.splice(index, 1);
+
+    }
+
+
+    localStorage.setItem(
+        'favorites',
+        JSON.stringify(favorites)
+    );
+
+
+    renderProducts();
+
+    updateFavoriteCount();
+
+}
+
+
+
+/* =========================
+   СЧЁТЧИК ИЗБРАННОГО
+========================= */
+
+function updateFavoriteCount() {
+
+    const favoriteCount =
+        document.getElementById('favoriteCount');
+
+    if (!favoriteCount) return;
+
+    favoriteCount.textContent =
+        getFavorites().length;
+
+}
+
+
+
+/* =========================
+   КОРЗИНА
+========================= */
+
+function addToCart(productId) {
+
+    const product =
+        products.find(
+            item => item.id === productId
+        );
+
+
+    let savedCart =
+        localStorage.getItem('cartProduct');
+
+
+    if (savedCart) {
+
+        const cart =
+            JSON.parse(savedCart);
+
+        cart.quantity++;
+
+        localStorage.setItem(
+            'cartProduct',
+            JSON.stringify(cart)
+        );
+
+    } else {
+
+        const cartProduct = {
+
+            name: product.name,
+
+            price: product.price,
+
+            quantity: 1
+
+        };
+
+
+        localStorage.setItem(
+            'cartProduct',
+            JSON.stringify(cartProduct)
+        );
+
+    }
+
+
+    updateCartCount();
+
+}
+
+
+
+/* =========================
+   СЧЁТЧИК КОРЗИНЫ
+========================= */
+
+function updateCartCount() {
+
+    const cartCount =
+        document.getElementById('cartCount');
+
+    const savedCart =
+        localStorage.getItem('cartProduct');
+
+
+    if (!cartCount) return;
+
+
+    if (savedCart) {
+
+        const cart =
+            JSON.parse(savedCart);
+
+        cartCount.textContent =
+            cart.quantity;
+
+    } else {
+
+        cartCount.textContent = '0';
+
+    }
+
+}
+
+
+
+/* =========================
+   ОТРИСОВКА
+========================= */
+
+function renderProducts() {
+
+    let filteredProducts =
+        products.filter(function(product) {
+
+
+            const categoryMatch =
+                currentCategory === 'all' ||
+                product.category === currentCategory;
+
+
+            const searchMatch =
+                product.name
+                    .toLowerCase()
+                    .includes(
+                        currentSearch.toLowerCase()
+                    );
+
+
+            return categoryMatch &&
+                   searchMatch;
+
+        });
+
+
+
+    /* Сортировка */
+
+    const sort =
+        sortSelect.value;
+
+
+    if (sort === 'price-low') {
+
+        filteredProducts.sort(
+            (a, b) => a.price - b.price
+        );
+
+    }
+
+
+    if (sort === 'price-high') {
+
+        filteredProducts.sort(
+            (a, b) => b.price - a.price
+        );
+
+    }
+
+
+    if (sort === 'name') {
+
+        filteredProducts.sort(
+            (a, b) =>
+                a.name.localeCompare(
+                    b.name,
+                    'ru'
+                )
+        );
+
+    }
+
+
+
+    /* Ничего не найдено */
+
+    if (filteredProducts.length === 0) {
+
+        catalogProducts.innerHTML = '';
+
+        catalogEmpty.style.display =
+            'block';
+
+        return;
+
+    }
+
+
+    catalogEmpty.style.display =
+        'none';
+
+
+
+    /* Карточки */
+
+    catalogProducts.innerHTML =
+        filteredProducts.map(function(product) {
+
+
+            const favorite =
+                isFavorite(product);
+
+
+            return `
+
+                <div class="catalog-card">
+
+                    <div class="catalog-card-image">
+
+                        ${product.icon}
+
+                        <button
+                            class="catalog-favorite
+                            ${favorite ? 'active' : ''}"
+                            onclick="toggleFavorite(${product.id})"
+                        >
+                            ${favorite ? '♥' : '♡'}
+                        </button>
+
+                    </div>
+
+
+                    <div class="catalog-card-info">
+
+                        <div class="catalog-rating">
+
+                            <span>
+                                ★★★★★
+                            </span>
+
+                            ${product.rating}
+
+                            <small>
+                                (${product.reviews})
+                            </small>
+
+                        </div>
+
+
+                        <h2>
+                            ${product.name}
+                        </h2>
+
+
+                        <p>
+                            Современная электроника
+                            высокого качества.
+                        </p>
+
+
+                        <div class="catalog-card-bottom">
+
+                            <div>
+
+                                <del>
+                                    ${product.oldPrice.toLocaleString('ru-RU')} ₽
+                                </del>
+
+                                <strong>
+                                    ${product.price.toLocaleString('ru-RU')} ₽
+                                </strong>
+
+                            </div>
+
+
+                            <button
+                                class="catalog-cart"
+                                onclick="addToCart(${product.id})"
+                            >
+                                🛒
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        }).join('');
+
+}
+
+
+
+/* =========================
+   КАТЕГОРИИ
+========================= */
+
+categoryButtons.forEach(function(button) {
+
+    button.addEventListener(
+        'click',
+        function() {
+
+
+            categoryButtons.forEach(
+                item =>
+                    item.classList.remove(
+                        'active'
+                    )
+            );
+
+
+            button.classList.add('active');
+
+
+            currentCategory =
+                button.dataset.category;
+
+
+            renderProducts();
+
+        }
+    );
+
+});
+
+
+
+/* =========================
+   ПОИСК
+========================= */
+
+catalogSearch.addEventListener(
+    'input',
+    function() {
+
+        currentSearch =
+            this.value.trim();
+
+        renderProducts();
+
+    }
+);
+
+
+
+/* =========================
+   СОРТИРОВКА
+========================= */
+
+sortSelect.addEventListener(
+    'change',
+    renderProducts
+);
+
+
+
+/* =========================
+   ЗАПУСК
+========================= */
+
+renderProducts();
+
+updateFavoriteCount();
+
+updateCartCount();
+
+
+</script>
+
+
+</body>
+</html>

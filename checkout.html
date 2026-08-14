@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Оформление заказа — TechMarket</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="container header-inner">
+
+        <a href="index.html" class="logo">
+            Tech<span>Market</span>
+        </a>
+
+        <nav class="navigation">
+            <a href="catalog.html">Каталог</a>
+            <a href="promotions.html">Акции</a>
+            <a href="about.html">О нас</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+
+        <div class="header-actions">
+
+            <a href="cart.html" class="icon-button cart-link">
+                🛒
+                <span class="cart-count" id="cartCount">0</span>
+            </a>
+
+            <a href="index.html" class="login-button">
+                Вернуться в магазин
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<main>
+
+<section class="checkout-page">
+
+    <div class="container">
+
+        <div class="breadcrumbs">
+
+            <a href="index.html">Главная</a>
+
+            <span>→</span>
+
+            <a href="cart.html">Корзина</a>
+
+            <span>→</span>
+
+            <span>Оформление заказа</span>
+
+        </div>
+
+
+        <h1>Оформление заказа</h1>
+
+
+        <div class="checkout-wrapper">
+
+
+            <!-- Данные покупателя -->
+
+            <div class="checkout-form">
+
+                <h2>Данные покупателя</h2>
+                <div id="checkoutMessage"></div>
+
+
+                <form id="checkoutForm">
+
+                    <label for="customerName">
+                        Имя
+                    </label>
+
+                    <input
+                        type="text"
+                        id="customerName"
+                        placeholder="Введите ваше имя"
+                    >
+
+
+                    <label for="customerPhone">
+                        Телефон
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="customerPhone"
+                        placeholder="+7 (900) 123-45-67"
+                    >
+
+
+                    <label for="customerEmail">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="customerEmail"
+                        placeholder="example@mail.ru"
+                    >
+
+
+                    <h2>Доставка</h2>
+
+
+                    <label for="customerAddress">
+                        Адрес доставки
+                    </label>
+
+                    <input
+                        type="text"
+                        id="customerAddress"
+                        placeholder="Город, улица, дом, квартира"
+                    >
+
+
+                    <h2>Способ оплаты</h2>
+
+
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="card"
+                            checked
+                        >
+
+                        💳 Банковская карта
+
+                    </label>
+
+
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="cash"
+                        >
+
+                        💵 Оплата при получении
+
+                    </label>
+
+
+                    <button
+                        type="submit"
+                        class="checkout-submit"
+                    >
+                        Подтвердить заказ
+                    </button>
+
+
+                    
+
+                </form>
+
+            </div>
+
+
+            <!-- Ваш заказ -->
+
+            <div class="checkout-summary">
+
+                <h2>Ваш заказ</h2>
+
+                <div id="checkoutProduct">
+
+                </div>
+
+                <hr>
+
+                <div class="checkout-total">
+
+                    <span>Итого</span>
+
+                    <strong id="checkoutTotal">
+                        0 ₽
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<footer class="footer">
+
+    <div class="container footer-inner">
+
+        <div>
+
+            <a href="index.html" class="logo footer-logo">
+                Tech<span>Market</span>
+            </a>
+
+            <p>
+                Современная электроника<br>
+                для современной жизни.
+            </p>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 TechMarket
+        </div>
+
+    </div>
+
+</footer>
+<script>
+
+/* =========================
+   ЭЛЕМЕНТЫ СТРАНИЦЫ
+========================= */
+
+const checkoutProduct =
+    document.getElementById('checkoutProduct');
+
+const checkoutTotal =
+    document.getElementById('checkoutTotal');
+
+const cartCount =
+    document.getElementById('cartCount');
+
+const checkoutForm =
+    document.getElementById('checkoutForm');
+
+const checkoutMessage =
+    document.getElementById('checkoutMessage');
+
+checkoutForm.style.display = 'block';
+checkoutMessage.innerHTML = '';
+
+
+/* =========================
+   ТОВАР ИЗ КОРЗИНЫ
+========================= */
+
+const savedProduct =
+    localStorage.getItem('cartProduct');
+
+if (savedProduct) {
+
+    const product =
+        JSON.parse(savedProduct);
+
+    cartCount.textContent =
+        product.quantity;
+
+    const total =
+        product.price * product.quantity;
+
+    checkoutProduct.innerHTML = `
+
+        <div class="checkout-product">
+
+            <div class="checkout-product-image">
+                📱
+            </div>
+
+            <div>
+
+                <h3>
+                    ${product.name}
+                </h3>
+
+                <p>
+                    ${product.quantity} шт.
+                </p>
+
+                <strong>
+                    ${product.price.toLocaleString('ru-RU')} ₽
+                </strong>
+
+            </div>
+
+        </div>
+
+    `;
+
+    checkoutTotal.textContent =
+        total.toLocaleString('ru-RU') + ' ₽';
+
+}
+
+
+
+
+/* =========================
+   ЕСЛИ ЗАКАЗА ЕЩЁ НЕТ
+========================= */
+
+
+
+
+
+
+
+/* =========================
+   ПОДТВЕРЖДЕНИЕ ЗАКАЗА
+========================= */
+
+checkoutForm.addEventListener(
+    'submit',
+    function(event) {
+
+        event.preventDefault();
+
+
+        const name =
+            document.getElementById(
+                'customerName'
+            ).value.trim();
+
+
+        const phone =
+            document.getElementById(
+                'customerPhone'
+            ).value.trim();
+
+
+        const email =
+            document.getElementById(
+                'customerEmail'
+            ).value.trim();
+
+
+        const address =
+            document.getElementById(
+                'customerAddress'
+            ).value.trim();
+
+
+        const payment =
+            document.querySelector(
+                'input[name="payment"]:checked'
+            ).value;
+
+
+        /* Проверка полей */
+
+        if (
+            name === '' ||
+            phone === '' ||
+            email === '' ||
+            address === ''
+        ) {
+
+            checkoutMessage.textContent =
+                'Заполните все поля.';
+
+            checkoutMessage.style.color =
+                '#DC2626';
+
+            return;
+
+        }
+
+
+        /* Проверяем товар */
+
+        const savedProduct =
+            localStorage.getItem('cartProduct');
+
+
+        if (!savedProduct) {
+
+            checkoutMessage.textContent =
+                'Корзина пуста.';
+
+            checkoutMessage.style.color =
+                '#DC2626';
+
+            return;
+
+        }
+
+
+        const product =
+            JSON.parse(savedProduct);
+
+
+        const total =
+            product.price * product.quantity;
+
+
+        /* Способ оплаты */
+
+        let paymentName;
+
+        if (payment === 'card') {
+
+            paymentName =
+                'Банковская карта';
+
+        } else {
+
+            paymentName =
+                'Оплата при получении';
+
+        }
+
+
+        /* Номер заказа */
+
+        const orderNumber =
+            'TM-' +
+            Math.floor(
+                10000 + Math.random() * 90000
+            );
+
+
+        /* =========================
+           СОХРАНЯЕМ ЗАКАЗ
+        ========================= */
+
+        const order = {
+
+            number: orderNumber,
+
+            name: name,
+
+            phone: phone,
+
+            email: email,
+
+            address: address,
+
+            payment: paymentName,
+
+            productName: product.name,
+
+            quantity: product.quantity,
+
+            total: total
+
+        };
+
+
+        
+
+
+        /* Очищаем корзину */
+
+        localStorage.removeItem(
+            'cartProduct'
+        );
+
+
+        /* Обнуляем счётчик */
+
+        cartCount.textContent =
+            '0';
+
+
+        /* Показываем подтверждение */
+
+        showSuccessOrder(order);
+
+    }
+);
+
+
+/* =========================
+   ФУНКЦИЯ УСПЕШНОГО ЗАКАЗА
+========================= */
+
+function showSuccessOrder(order) {
+
+    /* Скрываем форму */
+
+    checkoutForm.style.display =
+        'none';
+
+
+    /* Меняем заголовок */
+
+    document.querySelector(
+        '.checkout-form h2'
+    ).textContent =
+        'Заказ оформлен';
+
+
+    /* Показываем сообщение */
+
+    checkoutMessage.innerHTML = `
+
+        <div class="order-success">
+
+            <div class="success-icon">
+                ✓
+            </div>
+
+            <h2>
+                Заказ успешно оформлен!
+            </h2>
+
+            <p>
+                Спасибо,
+                <strong>${order.name}</strong>!
+            </p>
+
+
+            <div class="order-details">
+
+                <div>
+
+                    <span>
+                        Номер заказа
+                    </span>
+
+                    <strong>
+                        ${order.number}
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Товаров
+                    </span>
+
+                    <strong>
+                        ${order.quantity} шт.
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Сумма заказа
+                    </span>
+
+                    <strong>
+                        ${order.total.toLocaleString('ru-RU')} ₽
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Способ оплаты
+                    </span>
+
+                    <strong>
+                        ${order.payment}
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Адрес доставки
+                    </span>
+
+                    <strong>
+                        ${order.address}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <p>
+                Мы свяжемся с вами по телефону
+                <strong>${order.phone}</strong>
+                для подтверждения заказа.
+            </p>
+
+
+            <a
+                href="index.html"
+                class="success-button"
+            >
+                Вернуться в магазин
+            </a>
+
+        </div>
+
+    `;
+
+
+    /* Меняем правую часть */
+
+    checkoutProduct.innerHTML = `
+
+        <div class="checkout-product">
+
+            <div class="checkout-product-image">
+                📱
+            </div>
+
+            <div>
+
+                <h3>
+                    ${order.productName}
+                </h3>
+
+                <p>
+                    ${order.quantity} шт.
+                </p>
+
+                <strong>
+                    ${order.total.toLocaleString('ru-RU')} ₽
+                </strong>
+
+            </div>
+
+        </div>
+
+    `;
+
+
+    checkoutTotal.textContent =
+        order.total.toLocaleString('ru-RU') + ' ₽';
+
+}
+
+</script>
+
+
+
+
+</body>
+</html>

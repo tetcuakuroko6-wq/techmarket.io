@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TechMarket — магазин электроники</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+    <!-- Шапка сайта -->
+    <header class="header">
+    <div class="container header-inner">
+
+        <a href="#" class="logo">
+            Tech<span>Market</span>
+        </a>
+
+        <nav class="navigation">
+            <a href="catalog.html">Каталог</a>
+            <a href="promotions.html">Акции</a>
+            <a href="about.html">О нас</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+
+        <div class="search">
+            <input type="text" placeholder="Поиск товаров..." id="searchInput">
+            <button id="searchButton">🔍</button>
+        </div>
+
+        <div class="header-actions">
+            <a href="favorites.html" class="icon-button">♡</a>
+            <a href="cart.html" class="icon-button">🛒</a>
+            <button class="login-button" id="openRegister">Войти</button>
+
+        </div>
+
+    </div>
+</header>
+
+
+
+    <!-- Основная часть -->
+    <main>
+
+        <!-- Hero -->
+        <!-- Слайдер акций -->
+<section class="hero">
+
+    <div class="container">
+
+        <div class="slider">
+
+            <!-- Слайд 1 -->
+            <div class="slide active">
+
+                <div class="slide-content">
+
+                    <span class="hero-label">
+                        НОВАЯ КОЛЛЕКЦИЯ
+                    </span>
+
+                    <h1>
+                        Технологии,<br>
+                        которые <span>упрощают жизнь</span>
+                    </h1>
+
+                    <p>
+                        Смартфоны, ноутбуки, компьютеры и другая
+                        электроника по выгодным ценам.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="#" class="button button-primary">
+                            Перейти в каталог
+                        </a>
+
+                        <a href="#" class="button button-secondary">
+                            Смотреть акции
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="slide-product">
+                    📱
+                </div>
+
+            </div>
+
+
+            <!-- Слайд 2 -->
+            <div class="slide">
+
+                <div class="slide-content">
+
+                    <span class="hero-label">
+                        АКЦИЯ
+                    </span>
+
+                    <h1>
+                        Смартфоны<br>
+                        со скидкой <span>до −30%</span>
+                    </h1>
+
+                    <p>
+                        Выбирайте современные смартфоны
+                        по специальным ценам.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="#" class="button button-primary">
+                            Смотреть смартфоны
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="slide-product">
+                    📱
+                </div>
+
+            </div>
+
+
+            <!-- Слайд 3 -->
+            <div class="slide">
+
+                <div class="slide-content">
+
+                    <span class="hero-label">
+                        ДЛЯ РАБОТЫ И УЧЁБЫ
+                    </span>
+
+                    <h1>
+                        Ноутбуки<br>
+                        <span>нового поколения</span>
+                    </h1>
+
+                    <p>
+                        Производительные устройства для работы,
+                        учёбы и развлечений.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="#" class="button button-primary">
+                            Выбрать ноутбук
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="slide-product">
+                    💻
+                </div>
+
+            </div>
+
+
+            <!-- Стрелки -->
+            <button class="slider-arrow slider-prev">
+                ←
+            </button>
+
+            <button class="slider-arrow slider-next">
+                →
+            </button>
+
+
+            <!-- Точки -->
+            <div class="slider-dots">
+
+                <button class="slider-dot active"></button>
+                <button class="slider-dot"></button>
+                <button class="slider-dot"></button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+        <!-- Категории -->
+        <section class="categories">
+            <div class="container">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">КАТЕГОРИИ</span>
+                        <h2>Что вы ищете?</h2>
+                    </div>
+
+                    <a href="#">Все категории →</a>
+                </div>
+
+                <div class="category-grid">
+
+                    <a href="#" class="category-card">
+                        <div class="category-icon">📱</div>
+                        <h3>Смартфоны</h3>
+                        <p>от 12 990 ₽</p>
+                    </a>
+
+                    <a href="#" class="category-card">
+                        <div class="category-icon">💻</div>
+                        <h3>Ноутбуки</h3>
+                        <p>от 39 990 ₽</p>
+                    </a>
+
+                    <a href="#" class="category-card">
+                        <div class="category-icon">🖥️</div>
+                        <h3>Компьютеры</h3>
+                        <p>от 45 990 ₽</p>
+                    </a>
+
+                    <a href="#" class="category-card">
+                        <div class="category-icon">🎧</div>
+                        <h3>Наушники</h3>
+                        <p>от 2 490 ₽</p>
+                    </a>
+
+                    <a href="#" class="category-card">
+                        <div class="category-icon">⌚</div>
+                        <h3>Умные часы</h3>
+                        <p>от 4 990 ₽</p>
+                    </a>
+
+                    <a href="#" class="category-card">
+                        <div class="category-icon">📺</div>
+                        <h3>Телевизоры</h3>
+                        <p>от 29 990 ₽</p>
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Популярные товары -->
+        <section class="products">
+            <div class="container">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">ПОПУЛЯРНОЕ</span>
+                        <h2>Популярные товары</h2>
+                    </div>
+
+                    <a href="#">Все товары →</a>
+                </div>
+
+                <div class="product-grid">
+
+                    <a href="product.html" class="product-card">
+
+
+                        <div class="product-image">
+                            📱
+                            <span class="sale">−15%</span>
+                        </div>
+
+                        <div class="product-info">
+
+                            <div class="rating">★★★★★ <span>4.9</span></div>
+
+                            <h3>Смартфон TechPhone Pro 256 ГБ</h3>
+
+                            <p class="product-description">
+                                AMOLED, 5G, 12 ГБ RAM
+                            </p>
+
+                            <div class="product-bottom">
+                                <div>
+                                    <span class="old-price">89 990 ₽</span>
+                                    <strong>76 490 ₽</strong>
+                                </div>
+
+                                <span class="cart-button">🛒</span>
+
+                            </div>
+
+                        </div>
+                    </a>
+
+
+
+                    <article class="product-card">
+
+                        <div class="product-image">
+                            💻
+                            <span class="sale">−10%</span>
+                        </div>
+
+                        <div class="product-info">
+
+                            <div class="rating">★★★★★ <span>4.8</span></div>
+
+                            <h3>Ноутбук TechBook Air 15</h3>
+
+                            <p class="product-description">
+                                Intel Core i7, 16 ГБ, SSD 512 ГБ
+                            </p>
+
+                            <div class="product-bottom">
+                                <div>
+                                    <span class="old-price">99 990 ₽</span>
+                                    <strong>89 990 ₽</strong>
+                                </div>
+
+                                <button class="cart-button">🛒</button>
+                            </div>
+
+                        </div>
+                    </article>
+
+
+                    <article class="product-card">
+
+                        <div class="product-image">
+                            🎧
+                        </div>
+
+                        <div class="product-info">
+
+                            <div class="rating">★★★★★ <span>4.7</span></div>
+
+                            <h3>Беспроводные наушники AirSound</h3>
+
+                            <p class="product-description">
+                                ANC, Bluetooth 5.3
+                            </p>
+
+                            <div class="product-bottom">
+                                <div>
+                                    <strong>7 490 ₽</strong>
+                                </div>
+
+                                <button class="cart-button">🛒</button>
+                            </div>
+
+                        </div>
+                    </article>
+
+
+                    <article class="product-card">
+
+                        <div class="product-image">
+                            ⌚
+                            <span class="sale">−20%</span>
+                        </div>
+
+                        <div class="product-info">
+
+                            <div class="rating">★★★★★ <span>4.9</span></div>
+
+                            <h3>Smart Watch X2</h3>
+
+                            <p class="product-description">
+                                AMOLED, GPS, мониторинг здоровья
+                            </p>
+
+                            <div class="product-bottom">
+                                <div>
+                                    <span class="old-price">14 990 ₽</span>
+                                    <strong>11 990 ₽</strong>
+                                </div>
+
+                                <button class="cart-button">🛒</button>
+                            </div>
+
+                        </div>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Преимущества -->
+        <section class="advantages">
+            <div class="container advantages-grid">
+
+                <div class="advantage">
+                    <div class="advantage-icon">🚚</div>
+                    <div>
+                        <h3>Быстрая доставка</h3>
+                        <p>Доставим заказ в удобное для вас время</p>
+                    </div>
+                </div>
+
+                <div class="advantage">
+                    <div class="advantage-icon">🛡️</div>
+                    <div>
+                        <h3>Гарантия качества</h3>
+                        <p>Только оригинальная продукция</p>
+                    </div>
+                </div>
+
+                <div class="advantage">
+                    <div class="advantage-icon">💳</div>
+                    <div>
+                        <h3>Удобная оплата</h3>
+                        <p>Безопасная оплата любым способом</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+<!-- Наши магазины -->
+<section class="stores">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-label">НАШИ МАГАЗИНЫ</span>
+                <h2>Мы рядом с вами</h2>
+            </div>
+
+            <a href="#">Все магазины →</a>
+        </div>
+
+        <div class="stores-wrapper">
+
+            <!-- Информация -->
+            <div class="store-info">
+
+                <div class="store-card active">
+                    <div class="store-top">
+                        <h3>TechMarket на Центральной</h3>
+                        <span class="store-status">Открыто</span>
+                    </div>
+
+                    <p class="store-address">
+                        📍 ул. Центральная, 15
+                    </p>
+
+                    <p class="store-time">
+                        🕐 Ежедневно: 10:00–21:00
+                    </p>
+
+                    <p class="store-phone">
+                        ☎ +7 (900) 123-45-67
+                    </p>
+
+                    <button class="route-button">
+                        Построить маршрут
+                    </button>
+                </div>
+
+
+                <div class="store-card">
+                    <div class="store-top">
+                        <h3>TechMarket на Северной</h3>
+                        <span class="store-status">Открыто</span>
+                    </div>
+
+                    <p class="store-address">
+                        📍 ул. Северная, 42
+                    </p>
+
+                    <p class="store-time">
+                        🕐 Ежедневно: 09:00–21:00
+                    </p>
+
+                    <p class="store-phone">
+                        ☎ +7 (900) 123-45-68
+                </p>
+            </div>
+            </div>
+
+
+
+            <!-- Карта -->
+            <div class="map">
+
+                <div class="map-background">
+
+                    <div class="map-road road-1"></div>
+                    <div class="map-road road-2"></div>
+                    <div class="map-road road-3"></div>
+                    <div class="map-road road-4"></div>
+
+                    <div class="map-area area-1"></div>
+                    <div class="map-area area-2"></div>
+                    <div class="map-area area-3"></div>
+
+                    <!-- Метки -->
+                    <div class="map-marker marker-1">
+                        <span>1</span>
+                    </div>
+
+                    <div class="map-marker marker-2">
+                        <span>2</span>
+                    </div>
+
+                    <div class="map-label label-1">
+                        Центральная улица
+                    </div>
+
+                    <div class="map-label label-2">
+                        Северный район
+                    </div>
+
+                </div>
+
+                <div class="map-controls">
+                    <button>+</button>
+                    <button>−</button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container footer-inner">
+
+            <div>
+                <a href="#" class="logo footer-logo">
+                    Tech<span>Market</span>
+                </a>
+
+                <p>Современная электроника<br>для современной жизни.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#">Каталог</a>
+                <a href="#">Доставка</a>
+                <a href="#">Оплата</a>
+                <a href="#">Контакты</a>
+            </div>
+
+            <div class="copyright">
+                © 2026 TechMarket
+            </div>
+
+        </div>
+        
+    </footer>
+    <!-- Окно регистрации -->
+<div class="register-modal" id="registerModal">
+
+    <div class="register-window">
+
+        <button class="register-close" id="closeRegister">×</button>
+
+        <h2>Регистрация</h2>
+
+        <p>Создайте аккаунт TechMarket</p>
+
+        <form id="registerForm">
+
+            <input type="text" id="registerName" placeholder="Ваше имя">
+
+            <input type="email" id="registerEmail" placeholder="Email">
+
+            <input type="password" id="registerPassword" placeholder="Пароль">
+
+            <input type="password" id="registerPasswordRepeat" placeholder="Повторите пароль">
+
+            <button type="submit" class="register-button">
+                Зарегистрироваться
+            </button>
+
+            <div id="registerMessage"></div>
+
+        </form>
+
+    </div>
+
+</div>
+
+    
+    
+ <script>
+        
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.slider-dot');
+
+        const nextButton = document.querySelector('.slider-next');
+        const prevButton = document.querySelector('.slider-prev');
+
+        let currentSlide = 0;
+        let sliderTimer;
+
+
+        function showSlide(index) {
+
+            if (index >= slides.length) {
+                index = 0;
+            }
+
+            if (index < 0) {
+                index = slides.length - 1;
+            }
+
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+            });
+
+            dots.forEach(dot => {
+                dot.classList.remove('active');
+            });
+
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+
+            currentSlide = index;
+        }
+
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+            restartTimer();
+        }
+
+
+        function previousSlide() {
+            showSlide(currentSlide - 1);
+            restartTimer();
+        }
+
+
+        function startTimer() {
+
+            sliderTimer = setInterval(() => {
+                showSlide(currentSlide + 1);
+            }, 5000);
+
+        }
+
+
+        function restartTimer() {
+
+            clearInterval(sliderTimer);
+            startTimer();
+
+        }
+
+
+        nextButton.addEventListener('click', nextSlide);
+
+        prevButton.addEventListener('click', previousSlide);
+
+
+        dots.forEach((dot, index) => {
+
+            dot.addEventListener('click', () => {
+
+                showSlide(index);
+                restartTimer();
+
+            });
+
+        });
+
+
+        startTimer();
+
+    </script>
+ <script>
+    const searchInput = document.getElementById('searchInput');
+    const searchButton = document.getElementById('searchButton');
+
+    const products = document.querySelectorAll('.product-card');
+
+    function searchProducts(event) {
+
+        if (event) {
+            event.preventDefault();
+        }
+
+        const searchText = searchInput.value.toLowerCase().trim();
+
+        products.forEach(function(product) {
+
+            const productName = product.querySelector('h3').textContent.toLowerCase();
+            const productDescription = product.querySelector('.product-description').textContent.toLowerCase();
+
+            const isFound =
+                productName.includes(searchText) ||
+                productDescription.includes(searchText);
+
+            if (searchText === '' || isFound) {
+                product.style.display = '';
+            } else {
+                product.style.display = 'none';
+            }
+
+        });
+    }
+
+    searchButton.addEventListener('click', searchProducts);
+
+    searchInput.addEventListener('input', searchProducts);
+
+    searchInput.addEventListener('keydown', function(event) {
+
+        if (event.key === 'Enter') {
+            event.preventDefault();
+            searchProducts();
+        }
+
+    });
+</script>
+
+
+
+<script>
+    const openRegister = document.getElementById('openRegister');
+    const closeRegister = document.getElementById('closeRegister');
+    const registerModal = document.getElementById('registerModal');
+    const registerForm = document.getElementById('registerForm');
+    const registerMessage = document.getElementById('registerMessage');
+
+    openRegister.addEventListener('click', function () {
+        registerModal.classList.add('active');
+    });
+
+    closeRegister.addEventListener('click', function () {
+        registerModal.classList.remove('active');
+    });
+
+    registerModal.addEventListener('click', function (event) {
+        if (event.target === registerModal) {
+            registerModal.classList.remove('active');
+        }
+    });
+
+    registerForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        const name = document.getElementById('registerName').value.trim();
+        const email = document.getElementById('registerEmail').value.trim();
+        const password = document.getElementById('registerPassword').value;
+        const passwordRepeat = document.getElementById('registerPasswordRepeat').value;
+
+        if (name === '' || email === '' || password === '' || passwordRepeat === '') {
+            registerMessage.textContent = 'Заполните все поля.';
+            registerMessage.style.color = '#DC2626';
+            return;
+        }
+
+        if (password.length < 6) {
+            registerMessage.textContent = 'Пароль должен содержать минимум 6 символов.';
+            registerMessage.style.color = '#DC2626';
+            return;
+        }
+
+        if (password !== passwordRepeat) {
+            registerMessage.textContent = 'Пароли не совпадают.';
+            registerMessage.style.color = '#DC2626';
+            return;
+        }
+
+        registerMessage.textContent = 'Регистрация прошла успешно! 🎉';
+        registerMessage.style.color = '#16A34A';
+    });
+</script>
+
+</body>
+</html>
+
+                
+
+    
